@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aniq | Renovation materials counted from your floor plan</title>
+<meta name="description" content="Aniq turns your floor plan into an exact list of renovation materials, buys them from Uzbek factories and delivers each stage to your flat in Tashkent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1F3FA8;
+  --blue-dark: #182F80;
+  --blue-soft: #E8ECF8;
+  --text: #1B2238;
+  --muted: #4E5669;
+  --concrete: #E7E9EC;
+  --rule: #C3C8D0;
+  --red: #D2311E;
+  --white: #FFFFFF;
+  --wrap: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; font-family: "Archivo", system-ui, sans-serif; font-size: 18px; line-height: 1.55; color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--blue); }
+a:hover { color: var(--blue-dark); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+h1, h2, h3 { line-height: 1.1; margin: 0; }
+h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 780; color: var(--blue); letter-spacing: -0.01em; }
+h3 { font-size: 21px; font-weight: 700; }
+p { margin: 0 0 14px; }
+.lead { font-size: 20px; color: var(--text); max-width: 60ch; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+section { padding: 96px 0; }
+.section-head { max-width: 720px; margin-bottom: 44px; }
+.section-head p { margin-top: 14px; font-size: 19px; color: var(--muted); }
+
+/* buttons */
+.btn { display: inline-block; font: inherit; font-weight: 650; font-size: 17px; line-height: 1; padding: 16px 24px; border: 2px solid var(--blue); background: var(--blue); color: var(--white); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: var(--white); }
+.btn.ghost { background: transparent; color: var(--blue); }
+.btn.ghost:hover { background: var(--blue-soft); color: var(--blue-dark); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+.logo { font-weight: 880; font-stretch: 125%; font-size: 34px; letter-spacing: -0.03em; color: var(--blue); text-decoration: none; line-height: 1; }
+.nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+.nav ul a { color: var(--text); text-decoration: none; font-weight: 550; font-size: 16px; }
+.nav ul a:hover { color: var(--blue); }
+.nav .btn { padding: 12px 18px; font-size: 15px; }
+.menu-toggle { display: none; background: none; border: 2px solid var(--blue); color: var(--blue); font: inherit; font-weight: 650; padding: 8px 12px; cursor: pointer; }
+
+/* hero */
+.hero { padding: 72px 0 88px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: start; }
+.hero h1 { font-size: clamp(38px, 4.6vw, 58px); font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin-bottom: 24px; max-width: 13ch; }
+.hero .lead { margin-bottom: 30px; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+.hero .where { font-size: 16px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 18px; max-width: 54ch; }
+
+/* smeta widget */
+.smeta { border: 2px solid var(--blue); background: var(--white); }
+.smeta-top { background: var(--concrete); padding: 22px 24px 18px; }
+.smeta-top h2 { font-size: 26px; margin-bottom: 4px; }
+.smeta-top p { font-size: 15px; color: var(--muted); margin: 0 0 16px; }
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+.field label, .field .label { display: flex; justify-content: space-between; font-weight: 650; font-size: 15px; margin-bottom: 6px; }
+.field output { color: var(--blue); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--blue); }
+.seg { display: inline-flex; border: 2px solid var(--blue); }
+.seg button { font: inherit; font-size: 15px; font-weight: 600; border: 0; background: var(--white); color: var(--blue); padding: 8px 16px; cursor: pointer; }
+.seg button + button { border-left: 2px solid var(--blue); }
+.seg button[aria-pressed="true"] { background: var(--blue); color: var(--white); }
+.fields-row { display: flex; gap: 22px; flex-wrap: wrap; }
+.smeta-list { padding: 8px 24px 20px; }
+.stage { border-top: 2px solid var(--blue); padding: 10px 0 8px; }
+.stage:first-child { border-top: 0; }
+.stage-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; }
+.stage-no { font-weight: 850; font-stretch: 112%; font-size: 24px; color: var(--red); width: 18px; line-height: 1; }
+.stage-name { font-weight: 700; font-size: 17px; }
+.stage-when { margin-left: auto; font-size: 14px; color: var(--muted); font-stretch: 88%; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-size: 15.5px; padding-left: 28px; line-height: 1.6; }
+.row b { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.totals { border-top: 2px solid var(--blue); border-bottom: 2px solid var(--blue); padding: 10px 0; margin-top: 4px; }
+.totals .row { padding-left: 0; font-size: 17px; }
+.totals .row span { font-weight: 650; }
+.totals .row b { color: var(--blue); font-weight: 800; }
+.smeta-note { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+
+/* about */
+.about { background: var(--blue); color: var(--white); }
+.about h2 { color: var(--white); }
+.about .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; }
+.about .summary p { font-size: 20px; line-height: 1.6; }
+.mv { display: grid; gap: 28px; align-content: start; }
+.mv div { border-top: 2px solid rgba(255,255,255,0.55); padding-top: 14px; }
+.mv h3 { color: var(--white); margin-bottom: 8px; }
+.mv p { margin: 0; color: #E6EAF8; }
+
+/* how it works */
+.how { background: var(--concrete); }
+.how .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.plan-fig { background: var(--white); padding: 18px 18px 12px; }
+.plan-fig figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 48px 1fr; gap: 4px 12px; padding: 18px 0; border-top: 1px solid var(--rule); counter-increment: step; }
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps li::before { content: counter(step); grid-row: span 2; font-weight: 850; font-stretch: 112%; font-size: 34px; line-height: 1; color: var(--red); }
+.steps h3 { margin-bottom: 2px; }
+.steps p { margin: 0; color: var(--muted); }
+
+/* features */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 44px; }
+.feature { border-top: 2px solid var(--blue); padding: 18px 0 34px; }
+.feature h3 { margin-bottom: 8px; }
+.feature p { margin: 0; color: var(--muted); }
+
+/* benefits */
+.benefits { background: var(--blue-soft); }
+.tabs { display: flex; gap: 0; border-bottom: 2px solid var(--blue); margin-bottom: 30px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-weight: 650; font-size: 17px; padding: 14px 22px; border: 0; background: transparent; color: var(--blue); cursor: pointer; margin-bottom: -2px; border-bottom: 4px solid transparent; }
+.tabs button[aria-selected="true"] { border-bottom-color: var(--red); color: var(--text); }
+.panel { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.panel[hidden] { display: none; }
+.benefit { padding: 16px 0; border-top: 1px solid var(--rule); }
+.benefit h3 { font-size: 19px; margin-bottom: 4px; }
+.benefit p { margin: 0; color: var(--muted); }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.plan { border: 2px solid var(--rule); padding: 26px 26px 28px; display: flex; flex-direction: column; }
+.plan.main { border-color: var(--blue); }
+.plan h3 { font-size: 22px; margin-bottom: 6px; }
+.plan .who { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+.price { font-weight: 820; font-stretch: 108%; font-size: 36px; color: var(--blue); line-height: 1.05; }
+.price small { display: block; font-weight: 500; font-stretch: 100%; font-size: 15px; color: var(--muted); margin-top: 4px; }
+.plan ul { list-style: none; margin: 22px 0 26px; padding: 0; flex: 1; }
+.plan li { padding: 9px 0 9px 24px; border-top: 1px solid var(--rule); position: relative; font-size: 16px; }
+.plan li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 10px; height: 2px; background: var(--red); }
+.price-note { margin-top: 26px; font-size: 15px; color: var(--muted); max-width: 80ch; }
+
+/* faq */
+.faq .wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
+details { border-top: 1px solid var(--rule); padding: 18px 0; }
+details:last-child { border-bottom: 1px solid var(--rule); }
+summary { font-weight: 700; font-size: 19px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--red); font-weight: 800; font-size: 24px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { margin: 10px 0 0; color: var(--muted); max-width: 62ch; }
+
+/* contact */
+.contact { background: var(--concrete); }
+.contact .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; }
+.details-list { margin: 28px 0 0; display: grid; grid-template-columns: 150px 1fr; gap: 14px 16px; font-size: 17px; }
+.details-list dt { font-weight: 700; }
+.details-list dd { margin: 0; }
+form { background: var(--white); padding: 30px; border-top: 4px solid var(--blue); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.form-grid .full { grid-column: 1 / -1; }
+form label { display: block; font-weight: 650; font-size: 15px; margin-bottom: 6px; }
+form input, form select, form textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 2px solid var(--rule); background: var(--white); color: var(--text); border-radius: 0; }
+form input:focus, form select:focus, form textarea:focus { border-color: var(--blue); outline: none; }
+form textarea { min-height: 96px; resize: vertical; }
+.error { color: var(--red); font-size: 14px; min-height: 18px; margin-top: 4px; }
+.invalid { border-color: var(--red) !important; }
+form .btn { margin-top: 18px; }
+.thanks { display: none; background: var(--white); padding: 30px; border-top: 4px solid var(--blue); }
+.thanks h3 { color: var(--blue); font-size: 26px; margin-bottom: 10px; }
+
+/* footer */
+footer { padding: 40px 0 48px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: baseline; }
+footer .logo { font-size: 26px; }
+
+@media (max-width: 980px) {
+  section { padding: 72px 0; }
+  .hero .wrap, .about .wrap, .how .wrap, .faq .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .features-grid, .plans { grid-template-columns: 1fr 1fr; }
+  .panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .wrap { padding: 0 20px; }
+  .menu-toggle { display: inline-block; }
+  .nav ul { display: none; position: absolute; left: 0; right: 0; top: 72px; background: var(--white); flex-direction: column; gap: 0; border-bottom: 1px solid var(--rule); }
+  .nav ul.open { display: flex; }
+  .nav ul li a { display: block; padding: 14px 20px; border-top: 1px solid var(--concrete); }
+  .nav .btn { display: none; }
+  .features-grid, .plans, .form-grid { grid-template-columns: 1fr; }
+  .details-list { grid-template-columns: 1fr; gap: 2px; }
+  .details-list dd { margin-bottom: 12px; }
+  .hero { padding-top: 48px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Aniq home">Aniq</a>
+    <nav aria-label="Main">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#contact">Get a free smeta</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Renovation materials counted from your floor plan</h1>
+      <p class="lead">Send us the plan of your flat. We list every bag, box and tube the renovation needs, buy them from Uzbek factories and bring each stage on the day your crew starts it.</p>
+      <div class="ctas">
+        <a class="btn" href="#contact">Get a free smeta</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="where">We deliver across Tashkent and New Tashkent. Prices are 3–5% below building-market prices and stay fixed for 60 days after your smeta.</p>
+    </div>
+
+    <div class="smeta" aria-labelledby="smeta-title">
+      <div class="smeta-top">
+        <h2 id="smeta-title">Try a quick smeta</h2>
+        <p>Move the slider to your flat size. The list updates as you go.</p>
+        <div class="field">
+          <label for="area">Flat area <output id="areaOut" for="area">65 m²</output></label>
+          <input type="range" id="area" min="35" max="120" step="1" value="65">
+        </div>
+        <div class="fields-row">
+          <div class="field">
+            <span class="label" id="bathLabel">Bathrooms</span>
+            <div class="seg" role="group" aria-labelledby="bathLabel">
+              <button type="button" data-bath="1" aria-pressed="true">1</button>
+              <button type="button" data-bath="2" aria-pressed="false">2</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="finishLabel">Finish</span>
+            <div class="seg" role="group" aria-labelledby="finishLabel">
+              <button type="button" data-finish="standard" aria-pressed="true">Standard</button>
+              <button type="button" data-finish="comfort" aria-pressed="false">Comfort</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="smeta-list" aria-live="polite">
+        <div class="stage">
+          <div class="stage-head"><span class="stage-no">1</span><span class="stage-name">Rough works</span><span class="stage-when">day 1</span></div>
+          <div class="row"><span>Screed mix, 40 kg</span><b id="q-screed">170 bags</b></div>
+          <div class="row"><span>Gypsum plaster, 30 kg</span><b id="q-plaster">93 bags</b></div>
+          <div class="row"><span>Deep primer, 10 L</span><b id="q-primer">5 cans</b></div>
+        </div>
+        <div class="stage">
+          <div class="stage-head"><span class="stage-no">2</span><span class="stage-name">Tiling and plumbing</span><span class="stage-when">week 5</span></div>
+          <div class="row"><span>Floor and wall tile</span><b id="q-tile">55 m²</b></div>
+          <div class="row"><span>Tile adhesive, 25 kg</span><b id="q-glue">11 bags</b></div>
+          <div class="row"><span>Waterproofing, 15 kg</span><b id="q-wp">2 buckets</b></div>
+        </div>
+        <div class="stage">
+          <div class="stage-head"><span class="stage-no">3</span><span class="stage-name">Finishing</span><span class="stage-when">week 9</span></div>
+          <div class="row"><span>Laminate, 2.4 m² packs</span><b id="q-lam">17 packs</b></div>
+          <div class="row"><span>Finishing putty, 20 kg</span><b id="q-putty">13 bags</b></div>
+          <div class="row"><span>Interior paint, 10 L</span><b id="q-paint">5 cans</b></div>
+        </div>
+        <div class="totals">
+          <div class="row"><span>All materials, about</span><b id="q-total">75 m UZS</b></div>
+          <div class="row"><span>Three deliveries, carried up</span><b>1.35 m UZS</b></div>
+        </div>
+        <p class="smeta-note">A quick estimate from typical norms, showing 9 of about 40 lines. Your real smeta uses your plan and a laser check on site, and it is free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="summary">
+      <h2>What Aniq does</h2>
+      <p style="margin-top:22px">Aniq is a Tashkent start-up that supplies renovation materials for flats. Our smeta engine turns a floor plan into an exact list for each stage of the work, with a 5% allowance instead of guesswork.</p>
+      <p>We buy direct from Uzbek factories and importers, keep fast-moving items at our hub in Sergeli, and deliver each stage with loaders who carry it up to the flat. When the job is finished, we buy back anything you have not opened.</p>
+    </div>
+    <div class="mv">
+      <div>
+        <h3>Mission</h3>
+        <p>Make renovation materials simple to buy: the right amount, at a fair price, on the day the work needs them.</p>
+      </div>
+      <div>
+        <h3>Vision</h3>
+        <p>By 2030, a family in any big city of Uzbekistan can finish a new flat without a wasted trip to the market and without rubble dumped by the road.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <figure class="plan-fig" style="margin:0">
+      <svg viewBox="-170 -192 1425 888" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="planTitle">
+        <title id="planTitle">Floor plan of a two-room flat of 65 square metres with room sizes and dimension lines</title>
+        <g stroke="#D2311E" stroke-width="3" fill="none">
+          <line x1="0" y1="-75" x2="1180" y2="-75"/><line x1="0" y1="-150" x2="1180" y2="-150"/>
+          <line x1="-95" y1="0" x2="-95" y2="550"/><line x1="0" y1="635" x2="1180" y2="635"/>
+          <g stroke-width="4">
+            <line x1="-12" y1="-63" x2="12" y2="-87"/><line x1="388" y1="-63" x2="412" y2="-87"/><line x1="888" y1="-63" x2="912" y2="-87"/><line x1="1168" y1="-63" x2="1192" y2="-87"/>
+            <line x1="-12" y1="-138" x2="12" y2="-162"/><line x1="1168" y1="-138" x2="1192" y2="-162"/>
+            <line x1="-107" y1="12" x2="-83" y2="-12"/><line x1="-107" y1="382" x2="-83" y2="358"/><line x1="-107" y1="562" x2="-83" y2="538"/>
+            <line x1="-12" y1="647" x2="12" y2="623"/><line x1="248" y1="647" x2="272" y2="623"/><line x1="888" y1="647" x2="912" y2="623"/><line x1="1168" y1="647" x2="1192" y2="623"/>
+          </g>
+        </g>
+        <g fill="#D2311E" font-family="Archivo, sans-serif" font-stretch="78%" font-weight="600" font-size="32" text-anchor="middle">
+          <text x="200" y="-88">4.00</text><text x="650" y="-88">5.00</text><text x="1040" y="-88">2.80</text>
+          <text x="590" y="-163">11.80 m</text>
+          <text x="130" y="682">2.60</text><text x="580" y="682">6.40</text><text x="1040" y="682">2.80</text>
+          <text transform="translate(-110 185) rotate(-90)">3.70</text><text transform="translate(-110 460) rotate(-90)">1.80</text>
+        </g>
+        <g fill="#1F3FA8">
+          <rect x="-30" y="-30" width="140" height="30"/><rect x="280" y="-30" width="260" height="30"/><rect x="800" y="-30" width="170" height="30"/><rect x="1110" y="-30" width="100" height="30"/>
+          <rect x="-30" y="550" width="590" height="30"/><rect x="650" y="550" width="560" height="30"/>
+          <rect x="-30" y="-30" width="30" height="610"/><rect x="1180" y="-30" width="30" height="610"/>
+          <rect x="0" y="364" width="290" height="12"/><rect x="370" y="364" width="250" height="12"/><rect x="740" y="364" width="440" height="12"/>
+          <rect x="394" y="0" width="12" height="364"/>
+          <rect x="894" y="0" width="12" height="140"/><rect x="894" y="220" width="12" height="190"/><rect x="894" y="490" width="12" height="60"/>
+          <rect x="254" y="376" width="12" height="24"/><rect x="254" y="470" width="12" height="80"/>
+        </g>
+        <g fill="#fff" stroke="#1F3FA8" stroke-width="3"><rect x="110" y="-30" width="170" height="30"/><rect x="540" y="-30" width="260" height="30"/><rect x="970" y="-30" width="140" height="30"/></g>
+        <g stroke="#1F3FA8" stroke-width="2.5"><line x1="110" y1="-15" x2="280" y2="-15"/><line x1="540" y1="-15" x2="800" y2="-15"/><line x1="970" y1="-15" x2="1110" y2="-15"/></g>
+        <g stroke="#1F3FA8" stroke-width="2.6" fill="none">
+          <line x1="560" y1="550" x2="560" y2="460"/><path d="M560 460 A90 90 0 0 1 650 550"/>
+          <line x1="370" y1="364" x2="370" y2="284"/><path d="M370 284 A80 80 0 0 0 290 364"/>
+          <line x1="906" y1="140" x2="986" y2="140"/><path d="M986 140 A80 80 0 0 1 906 220"/>
+          <line x1="906" y1="490" x2="986" y2="490"/><path d="M986 490 A80 80 0 0 0 906 410"/>
+          <line x1="254" y1="470" x2="184" y2="470"/><path d="M184 470 A70 70 0 0 1 254 400"/>
+        </g>
+        <g stroke="#1F3FA8" stroke-width="2.4" fill="none">
+          <rect x="12" y="388" width="168" height="68" rx="10"/><rect x="22" y="396" width="148" height="52" rx="22"/>
+          <ellipse cx="58" cy="512" rx="26" ry="20"/><rect x="112" y="526" width="44" height="14"/><ellipse cx="134" cy="506" rx="18" ry="22"/>
+          <rect x="1118" y="0" width="62" height="300"/><rect x="1130" y="70" width="40" height="56" rx="8"/>
+          <circle cx="1149" cy="190" r="11"/><circle cx="1149" cy="228" r="11"/>
+        </g>
+        <circle cx="14" cy="255" r="7" fill="#D2311E"/>
+        <line x1="22" y1="255" x2="392" y2="255" stroke="#D2311E" stroke-width="2.4" stroke-dasharray="10 7"/>
+        <g font-family="Archivo, sans-serif" font-stretch="82%" text-anchor="middle" fill="#1B2238">
+          <text x="205" y="242" fill="#D2311E" font-size="25" font-weight="600">laser check 4.00 m</text>
+          <text x="200" y="160" font-size="37" font-weight="700">Bedroom</text><text x="200" y="200" font-size="32">14.8 m²</text>
+          <text x="650" y="180" font-size="37" font-weight="700">Living room</text><text x="650" y="220" font-size="32">18.5 m²</text>
+          <text x="1010" y="300" font-size="37" font-weight="700">Kitchen</text><text x="1010" y="338" font-size="32">10.4 m²</text>
+          <text x="740" y="452" font-size="37" font-weight="700">Hall</text><text x="740" y="492" font-size="32">11.5 m²</text>
+          <text x="1060" y="452" font-size="34" font-weight="700">Storage</text><text x="1060" y="490" font-size="30">5.0 m²</text>
+          <text x="210" y="512" font-size="28" font-weight="700">Bath</text><text x="210" y="544" font-size="25">4.7 m²</text>
+        </g>
+      </svg>
+      <figcaption>The example flat behind the quick smeta: two rooms, 65 m², ceiling 2.8 m.</figcaption>
+    </figure>
+    <div>
+      <div class="section-head" style="margin-bottom:28px">
+        <h2>How it works</h2>
+        <p>Four steps from a floor plan to a finished list, and the materials arrive in the order the work happens.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Send your plan</h3><p>Upload the developer’s floor plan in our Telegram Mini App, or send a photo of it.</p></li>
+        <li><h3>We measure and count</h3><p>An estimator checks the rooms with a laser measure. The smeta engine lists every item by stage, with a 5% allowance.</p></li>
+        <li><h3>Approve and pay for stage 1</h3><p>You see every line and every price. Pay by Click, Payme, card or bank transfer.</p></li>
+        <li><h3>Each stage arrives on time</h3><p>Rough works, then tiling and plumbing, then finishing. Loaders carry everything up to the flat, and unopened leftovers come back to us at 70% of their price.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Features</h2>
+      <p>Everything a renovation needs from the supply side, run from one app.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature"><h3>Smeta engine</h3><p>Material norms per m² for about 40 item types, from screed to skirting. From October 2027 it also reads room sizes from developers’ PDF plans.</p></div>
+      <div class="feature"><h3>Staged delivery</h3><p>Three planned deliveries, timed to the work. Loaders carry each stage up to the flat, on any floor.</p></div>
+      <div class="feature"><h3>Price lock</h3><p>The prices in your smeta stay fixed for 60 days, so a long job does not get more expensive halfway through.</p></div>
+      <div class="feature"><h3>Leftover buy-back</h3><p>We take back unopened bags, boxes and packs at 70% of the price and resell them to other customers.</p></div>
+      <div class="feature"><h3>Licensed waste pickup</h3><p>Rubble bags are collected by a licensed hauler and taken to an official landfill. You pay the partner’s price, with nothing added.</p></div>
+      <div class="feature"><h3>Crew app</h3><p>Your usta ticks off each stage and adds photos, so you can follow the work without driving to the flat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits" id="benefits">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Benefits</h2>
+      <p>Who gains what. Choose a group to see the details.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Benefits by customer group">
+      <button role="tab" id="tab-fam" aria-controls="p-fam" aria-selected="true">Families</button>
+      <button role="tab" id="tab-crew" aria-controls="p-crew" aria-selected="false" tabindex="-1">Renovation crews</button>
+      <button role="tab" id="tab-dev" aria-controls="p-dev" aria-selected="false" tabindex="-1">Developers</button>
+    </div>
+    <div class="panel" id="p-fam" role="tabpanel" aria-labelledby="tab-fam">
+      <div class="benefit"><h3>Pay for what the flat needs</h3><p>No extra bags bought just in case. We estimate the saving at about 8 m UZS on a 65 m² flat.</p></div>
+      <div class="benefit"><h3>Weekends back</h3><p>No trips to the building market, no haggling, no taxi with cement bags on the back seat.</p></div>
+      <div class="benefit"><h3>Nothing left to store</h3><p>Unopened items go back to us, so the balcony is not full of leftover tiles for years.</p></div>
+      <div class="benefit"><h3>One supplier for the whole list</h3><p>If something is short or broken, one call fixes it. Missing items from our smeta come free within 24 hours.</p></div>
+    </div>
+    <div class="panel" id="p-crew" role="tabpanel" aria-labelledby="tab-crew" hidden>
+      <div class="benefit"><h3>Materials before the crew arrives</h3><p>Each stage is delivered the day before your team starts, so nobody stands idle.</p></div>
+      <div class="benefit"><h3>No more market runs mid-job</h3><p>The list is complete from the start, so you stay on site and finish sooner.</p></div>
+      <div class="benefit"><h3>A 2% bonus on every order</h3><p>Bring a client to Aniq and you earn 2% of their materials order, paid after delivery.</p></div>
+      <div class="benefit"><h3>The Pro plan for busy crews</h3><p>Track several flats in one app, book early delivery slots and get one monthly statement.</p></div>
+    </div>
+    <div class="panel" id="p-dev" role="tabpanel" aria-labelledby="tab-dev" hidden>
+      <div class="benefit"><h3>Finishing without running it</h3><p>Offer buyers a clear path to a finished flat without hiring crews or holding stock.</p></div>
+      <div class="benefit"><h3>An Aniq desk at handover</h3><p>Our team meets new owners on handover days and answers their questions on the spot.</p></div>
+      <div class="benefit"><h3>Ready smetas for each flat type</h3><p>We prepare the list for every layout in the building, so owners start with real numbers.</p></div>
+      <div class="benefit"><h3>A cleaner yard</h3><p>Licensed waste pickup means less rubble left around the building after people move in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pricing</h2>
+      <p>The smeta is free. You pay for materials and deliveries, stage by stage.</p>
+    </div>
+    <div class="plans">
+      <div class="plan main">
+        <h3>Families</h3>
+        <p class="who">For anyone renovating a flat</p>
+        <div class="price">Free smeta<small>then pay per stage</small></div>
+        <ul>
+          <li>Materials 3–5% below building-market prices</li>
+          <li>Delivery and carry-up: 450,000 UZS per stage</li>
+          <li>Prices fixed for 60 days</li>
+          <li>Buy-back of unopened items at 70%</li>
+          <li>Waste pickup at the partner’s price</li>
+        </ul>
+        <a class="btn" href="#contact">Get a free smeta</a>
+      </div>
+      <div class="plan">
+        <h3>Crews Pro</h3>
+        <p class="who">For ustas who renovate several flats a year</p>
+        <div class="price">390,000 UZS<small>a month, cancel any time</small></div>
+        <ul>
+          <li>Several flats in one crew app</li>
+          <li>Early delivery slots from 7:00</li>
+          <li>One monthly statement for all orders</li>
+          <li>2% bonus on the orders you bring</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Join as a crew</a>
+      </div>
+      <div class="plan">
+        <h3>Developers</h3>
+        <p class="who">For residential complexes at handover</p>
+        <div class="price">Partnership<small>no fee for the developer</small></div>
+        <ul>
+          <li>Aniq desk on handover days</li>
+          <li>Smetas prepared for each flat type</li>
+          <li>Joint offer for new owners</li>
+          <li>Licensed waste pickup for the site</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Talk to us</a>
+      </div>
+    </div>
+    <p class="price-note">A typical 65 m² flat needs about 75 m UZS of materials and three deliveries (1.35 m UZS). Prices include VAT. Instalments are available through our partner banks.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Questions</h2>
+      <p>What people ask before their first order.</p>
+    </div>
+    <div>
+      <details><summary>What if something runs short?</summary><p>If our smeta was short, we bring the missing items free of charge within 24 hours. If the crew used more than planned, we deliver the extra at the same price.</p></details>
+      <details><summary>Can I change materials after the smeta?</summary><p>Yes. Change any item before you pay for that stage and the smeta updates the total straight away.</p></details>
+      <details><summary>Where do you deliver?</summary><p>Across Tashkent city and New Tashkent. Other districts of Tashkent region on request.</p></details>
+      <details><summary>Do I need my own crew?</summary><p>Yes, Aniq supplies materials and does not do the building work. If you have no crew yet, we can recommend ustas from our partner network.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get a free smeta</h2>
+      <p class="lead" style="margin-top:18px">Leave your number and the size of your flat. An estimator will call you within one working day to arrange the laser check.</p>
+      <dl class="details-list">
+        <dt>Email</dt><dd><a href="mailto:hello@aniqsmeta.uz">hello@aniqsmeta.uz</a></dd>
+        <dt>Phone and Telegram</dt><dd>+998 71 000 00 00</dd>
+        <dt>Hub and office</dt><dd>Sergeli district, Tashkent, Uzbekistan</dd>
+        <dt>Hours</dt><dd>Monday to Saturday, 9:00–19:00</dd>
+      </dl>
+    </div>
+    <div>
+      <form id="leadForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <div class="error" id="name-err"></div>
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required>
+            <div class="error" id="phone-err"></div>
+          </div>
+          <div>
+            <label for="farea">Flat area, m²</label>
+            <input id="farea" name="farea" type="number" min="20" max="300" inputmode="numeric" required>
+            <div class="error" id="farea-err"></div>
+          </div>
+          <div>
+            <label for="district">District</label>
+            <select id="district" name="district" required>
+              <option value="">Choose a district</option>
+              <option>Bektemir</option><option>Chilanzar</option><option>Mirabad</option><option>Mirzo Ulugbek</option><option>Olmazor</option><option>Sergeli</option><option>Shaykhontohur</option><option>Uchtepa</option><option>Yakkasaray</option><option>Yangihayot</option><option>Yashnobod</option><option>Yunusabad</option><option>New Tashkent</option><option>Tashkent region</option>
+            </select>
+            <div class="error" id="district-err"></div>
+          </div>
+          <div class="full">
+            <label for="msg">Anything we should know? (optional)</label>
+            <textarea id="msg" name="msg" placeholder="For example: handover in March, crew already booked"></textarea>
+          </div>
+        </div>
+        <button class="btn" type="submit">Request my smeta</button>
+      </form>
+      <div class="thanks" id="thanks" role="status" tabindex="-1">
+        <h3>Request received</h3>
+        <p id="thanksText">Thank you. An estimator will call you within one working day.</p>
+        <p class="muted" style="font-size:15px;margin:0">This is a student project, so the form does not send your details anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Aniq</a>
+    <p style="margin:0;max-width:70ch">Aniq is a student business concept for UDE4051CM Business Fundamentals (student ID 50000376). Contact details are illustrative.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // mobile menu
+  var toggle = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('menu');
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // quick smeta
+  var state = { area: 65, bath: 1, finish: 'standard' };
+  var area = document.getElementById('area');
+  var out = document.getElementById('areaOut');
+  function set(id, n, unit) { document.getElementById(id).textContent = n.toLocaleString('en-US') + ' ' + unit; }
+  function plural(n, one, many) { return n === 1 ? one : many; }
+  function update() {
+    var A = state.area, b = state.bath;
+    var screed = Math.ceil(A * 2.615);
+    var plaster = Math.ceil(A * 1.43);
+    var primer = Math.ceil(A * 0.0769);
+    var tile = Math.ceil((A * 0.337 + b * 27.7 + 2.5) * 1.05);
+    var glue = Math.ceil(tile * 5 / 25);
+    var wp = 2 * b;
+    var lam = Math.ceil(A * 0.59 * 1.05 / 2.4);
+    var putty = Math.ceil(A * 0.2);
+    var paint = Math.ceil(A * 0.0769);
+    var perM2 = state.finish === 'comfort' ? 1.5 : 1.154;
+    var total = Math.round((A * perM2 + (b - 1) * 6) * 2) / 2;
+    out.textContent = A + ' m²';
+    set('q-screed', screed, 'bags');
+    set('q-plaster', plaster, 'bags');
+    set('q-primer', primer, plural(primer, 'can', 'cans'));
+    set('q-tile', tile, 'm²');
+    set('q-glue', glue, 'bags');
+    set('q-wp', wp, 'buckets');
+    set('q-lam', lam, 'packs');
+    set('q-putty', putty, 'bags');
+    set('q-paint', paint, plural(paint, 'can', 'cans'));
+    document.getElementById('q-total').textContent = (total % 1 === 0 ? total.toFixed(0) : total.toFixed(1)) + ' m UZS';
+  }
+  area.addEventListener('input', function () { state.area = parseInt(area.value, 10); update(); });
+  document.querySelectorAll('[data-bath]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.bath = parseInt(btn.dataset.bath, 10);
+      document.querySelectorAll('[data-bath]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      update();
+    });
+  });
+  document.querySelectorAll('[data-finish]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.finish = btn.dataset.finish;
+      document.querySelectorAll('[data-finish]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      update();
+    });
+  });
+  update();
+
+  // tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); select(next); next.focus(); }
+    });
+  });
+
+  // form
+  var form = document.getElementById('leadForm');
+  function check(id, ok, msg) {
+    var el = document.getElementById(id), err = document.getElementById(id + '-err');
+    el.classList.toggle('invalid', !ok);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    err.textContent = ok ? '' : msg;
+    return ok;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var phone = form.phone.value.replace(/[\s()-]/g, '');
+    var fa = parseFloat(form.farea.value);
+    var ok = [
+      check('name', name.length >= 2, 'Please enter your name.'),
+      check('phone', /^\+?998\d{9}$/.test(phone) || /^\d{9}$/.test(phone), 'Enter a phone number like +998 90 123 45 67.'),
+      check('farea', fa >= 20 && fa <= 300, 'Enter the flat area in m², between 20 and 300.'),
+      check('district', form.district.value !== '', 'Choose your district.')
+    ].every(Boolean);
+    if (!ok) { var first = form.querySelector('.invalid'); if (first) first.focus(); return; }
+    document.getElementById('thanksText').textContent = 'Thank you, ' + name + '. An estimator will call you within one working day to arrange the laser check for your ' + fa + ' m² flat in ' + form.district.value + '.';
+    form.style.display = 'none';
+    var t = document.getElementById('thanks');
+    t.style.display = 'block';
+    t.focus();
+  });
+})();
+</script>
+</body>
+</html>
